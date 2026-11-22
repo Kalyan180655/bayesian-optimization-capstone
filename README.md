@@ -41,4 +41,5 @@ This project focuses on systematically searching and optimizing unknown objectiv
 * **Week 4:** Generated and submitted Week 4 query points using the cumulative Gaussian Process model, appended new evaluation results, and completed module reflections and documentation.
 * **Week 5:** Generated and submitted Week 5 query points using the cumulative Gaussian Process model, appended evaluation data, and completed critical reflection bridging GP mechanics with deep learning theory.
 * * **Week 6:** Appended evaluated performance outputs, updated surrogate dataset sample counts, and optimized explicit UCB hyperparameters for Week 7 query generation.
+* * **Week 7:** Appended latest evaluation results (reaching 17 samples for Functions 1–2 and 22–47 for Functions 3–8), generated and submitted 6-decimal Week 7 query strings across all 8 functions using GP (Matern 2.5 ARD), UCB, and multi-start L-BFGS-B, and completed the reflection on prompting, decoding, and scaling.
 
