@@ -40,6 +40,7 @@ This project focuses on systematically searching and optimizing unknown objectiv
 * **Weeks 2 & 3:** Executed weekly query points across all 8 functions, tuned UCB parameters, and structured technical reflections.
 * **Week 4:** Generated and submitted Week 4 query points using the cumulative Gaussian Process model, appended new evaluation results, and completed module reflections and documentation.
 * **Week 5:** Generated and submitted Week 5 query points using the cumulative Gaussian Process model, appended evaluation data, and completed critical reflection bridging GP mechanics with deep learning theory.
-* * **Week 6:** Appended evaluated performance outputs, updated surrogate dataset sample counts, and optimized explicit UCB hyperparameters for Week 7 query generation.
-* * **Week 7:** Appended latest evaluation results (reaching 17 samples for Functions 1–2 and 22–47 for Functions 3–8), generated and submitted 6-decimal Week 7 query strings across all 8 functions using GP (Matern 2.5 ARD), UCB, and multi-start L-BFGS-B, and completed the reflection on prompting, decoding, and scaling.
-
+* **Week 6:** Appended evaluated performance outputs, updated surrogate dataset sample counts, and optimized explicit UCB hyperparameters for Week 7 query generation.
+* **Week 7:** Appended latest evaluation results (reaching 17 samples for Functions 1–2 and 22–47 for Functions 3–8), generated and submitted 6-decimal Week 7 query strings across all 8 functions using GP (Matérn 2.5 ARD), UCB, and multi-start L-BFGS-B, and completed the reflection on prompting, decoding, and scaling.
+* **Week 8:** Appended Round 8 evaluation outputs to `data_dict` and updated the notebook with an automated, round-aware query generation workflow.
+* **Week 9 (Module 20.1):** Appended latest evaluation results (reaching 18 samples for Functions 1–2, 23 for Function 3, 28 for Functions 5–6, 38 for Functions 4 and 7, and 48 for Function 8), generated and submitted Round 9 query strings using GP (Matérn 2.5 ARD), UCB ($\beta = 2.0$), and multi-start L-BFGS-B, and drafted the Module 20.1 reflection.
