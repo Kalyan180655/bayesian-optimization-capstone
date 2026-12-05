@@ -1,0 +1,17 @@
+**Overview**
+This covers my Bayesian Black-Box Optimisation pipeline (currently at Round 10 / Week 9 data), built around a Gaussian Process regressor with a constant scale factor and Matern 2.5 ARD kernel, paired with an Upper Confidence Bound (UCB) acquisition function using beta = 2.0 and 15 multi-start L-BFGS-B runs (random seed 42).
+
+**Intended Use**
+It works well for sequential optimisation of continuous inputs inside [0.0, 1.0]^d across 2D to 8D when evaluations are limited to one query per function per round and I want consistent settings so changes come from new data rather than shifting rules. It is not meant for huge datasets with fast, cheap evaluations, functions with hard rules or sharp breaks that need specialised logic, or real-world safety-critical decisions without extra testing.
+
+**Details**
+Across the rounds, I kept the core setup steady—GP with Matern 2.5 ARD, length-scale bounds from 1e-2 to 1e2, 3 GP optimizer restarts, UCB with beta = 2.0, and 15 L-BFGS-B starts—while appending each round's new (X, y) pairs and updating the notebook and repo so query generation is repeatable week to week. Rather than swapping in heavy tricks or changing the formula every week, the main shift has been letting more accumulated data guide where UCB balances predicted mean against uncertainty.
+
+**Performance**
+Instead of accuracy scores on a test set, I track the actual output values returned by the portal across rounds and how sample counts grow (19, 19, 24, 39, 29, 29, 39, and 49 after Week 9). Results differ a lot by function: in Week 9, Function 5 reached about 1457.1449, Function 8 reached about 9.9456, and Function 7 reached about 2.5933, while Function 4 was about 0.1520, Function 2 was about 0.0127, Function 3 was about -0.1279, Function 6 was about -1.7667, and Function 1 sat around -1.1697e-108 (basically zero).
+
+**Assumptions and Limitations**
+The approach assumes the hidden functions are smooth enough for a Matern 2.5 ARD GP within length-scale bounds of 1e-2 to 1e2 across [0.0, 1.0]^d. Its main limits are getting just one query per function each round, running only 15 L-BFGS-B starts (which can miss a global peak in higher dimensions or get pulled toward boundaries), sparse coverage in 6D and 8D, and slower GP fitting as more points are added. Adding a bit more detail on why beta = 2.0 was picked or noting which points were mostly high mean vs. high uncertainty could help a reader, though keeping the card focused and clear already covers what someone needs to understand how the model behaves without getting bogged down.
+
+**Ethical Considerations**
+Being open about how data is collected, what assumptions the model makes, and where blind spots sit makes the work easier to reproduce and review. In real-world applications, showing those limits upfront helps people avoid over-trusting a model on sparse or biased data and makes it safer to adapt to real problems.
