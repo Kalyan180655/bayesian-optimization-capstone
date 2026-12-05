@@ -1,0 +1,15 @@
+**Motivation**
+I put this dataset together to track my weekly experiments and results for the black-box optimisation capstone across eight functions (from 2D up to 8D). Because we only get one query per function per round, keeping a clear log of what inputs I tried and what outputs came back helps me pick better next points, see where the model might be getting stuck, and explain my workflow clearly for grading and review.
+
+**Composition**
+The dataset holds the input coordinates (X) and output scores (y) for Functions 1 through 8 stored in data_dict inside my notebook, starting from initial_data and adding one new point per function each week. After appending Week 9 results (used to generate Round 10 queries), the total sample counts across Functions 1 to 8 are 19, 19, 24, 39, 29, 29, 39, and 49. Inputs are continuous numbers between 0.0 and 1.0 across each function's dimension (2D to 8D), and outputs are the numeric scores returned from the capstone portal, with no missing entries in the arrays. There are clear gaps: higher dimensions like 6D and 8D have plenty of room left unexplored, sample sizes vary across functions, and points tend to bunch up near earlier good spots or edges at 0.0 and 1.0.
+
+**Collection Process**
+I started with the starter dataset given in the project, fit my Gaussian Process surrogate (Matern 2.5 ARD) with UCB (beta = 2.0) and 15 multi-start L-BFGS-B runs (seed = 42), generated one query vector per function, submitted those 6-decimal hyphen-separated strings to the portal, and appended the returned y values to the notebook. This ran across the weekly capstone rounds up through Week 9.
+
+**Preprocessing and Uses**
+Before generating queries each week, I run sample-count checks when appending new observations so the arrays stay in order and match expectations. I do not apply extra feature transformations or external labels—the y values are whatever the portal returns for each queried coordinate. It is meant for fitting the surrogate model, choosing next queries, and checking coverage and biases in this capstone. It should not be treated as the true formula behind the hidden functions or used as a general-purpose dataset outside this project.
+
+**Distribution and Maintenance**
+The dataset code and notebook live in my public GitHub repository alongside a local copy on my machine, and I maintain and update them each week as new portal results come in and get verified.
+MODEL_CARD.md
